@@ -88,7 +88,7 @@
   background: var(--cream);
   flex-shrink: 0;
   align-self: center;
-  margin: 12px 0 12px 12px;
+  margin: 12px 0 12px 5px;
   border-radius: 3px;
   border: 1px solid var(--border);
 }
@@ -439,7 +439,7 @@ a.project-card {
 
   .project-thumb {
     flex: none;
-    width: 100%;
+    width: 85%;
     height: 160px;
     margin: 0;
     border-radius: 3px 3px 0 0;
@@ -449,7 +449,7 @@ a.project-card {
   }
 
   .project-body {
-    width: 100%;
+    width: 85%;
   }
 
   .projects-row {
