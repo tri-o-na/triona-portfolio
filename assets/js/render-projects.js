@@ -203,19 +203,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Mobile trigger label
     const lbl = document.getElementById("pcs-label");
-    const dot = document.querySelector("#proj-custom-select .pcs-dot");
+    const dotContainer = document.querySelector("#proj-custom-select");
+    const dot = dotContainer.querySelector(".pcs-dot");
     if (lbl) {
       if (isAll) {
         lbl.textContent = "All";
-        if (dot) dot.className = "pcs-dot pcs-dot-all";
+        // Reset dot to default
+        if (dot) {
+          dot.className = "pcs-dot pcs-dot-all";
+          dot.innerHTML = "";
+        }
+        // Clear any icons
+        const existingIcons = dotContainer.querySelectorAll(".pcs-selected-icon, .pcs-selected-icons");
+        existingIcons.forEach(el => el.remove());
       } else if (activeFilters.size === 1) {
         const key = [...activeFilters][0];
         const opt = document.querySelector(`#pcs-dropdown .pcs-option[data-filter="${key}"]`);
         lbl.textContent = opt ? opt.textContent.trim() : key;
-        if (dot) dot.className = `pcs-dot pcs-dot-${key}`;
+        
+        // Clear any icons
+        const existingIcons = dotContainer.querySelectorAll(".pcs-selected-icon, .pcs-selected-icons");
+        existingIcons.forEach(el => el.remove());
+        
+        // Replace dot content with icon
+        if (dot && opt) {
+          const iconHtml = opt.querySelector(".pcs-dot").innerHTML;
+          dot.className = `pcs-dot pcs-dot-${key}`;
+          dot.innerHTML = iconHtml;
+        }
       } else {
         lbl.textContent = `${activeFilters.size} categories`;
-        if (dot) dot.className = "pcs-dot pcs-dot-all";
+        
+        // Reset dot to default
+        if (dot) {
+          dot.className = "pcs-dot pcs-dot-all";
+          dot.innerHTML = "";
+        }
+        
+        // Clear any existing icons
+        const existingIcons = dotContainer.querySelectorAll(".pcs-selected-icon, .pcs-selected-icons");
+        existingIcons.forEach(el => el.remove());
+        
+        // Add icons for selected filters on the left of the arrow
+        const iconContainer = document.createElement("div");
+        iconContainer.className = "pcs-selected-icons";
+        
+        activeFilters.forEach(key => {
+          const opt = document.querySelector(`#pcs-dropdown .pcs-option[data-filter="${key}"]`);
+          if (opt) {
+            const iconHtml = opt.querySelector(".pcs-dot").innerHTML;
+            const iconEl = document.createElement("span");
+            iconEl.className = `pcs-selected-icon pcs-dot-${key}`;
+            iconEl.innerHTML = iconHtml;
+            iconContainer.appendChild(iconEl);
+          }
+        });
+        
+        // Insert before the arrow
+        const arrow = dotContainer.querySelector(".pcs-arrow");
+        dotContainer.insertBefore(iconContainer, arrow);
       }
     }
 

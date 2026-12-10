@@ -11,6 +11,7 @@
   --forest-deep: #1a2e28;     /* darkest — hover states, hero right panel */
   --forest-mid: #2d4a40;      /* primary accent alias */
   --forest-light: #52796f;    /* secondary accent alias */
+  --forest-soft: #4a6e63;     /* middle ground between mid and light */
   --stone: #7a9e8e;           /* icons, tags, neutral mid-green */
   --leaf: #b5cba8;            /* highlight backgrounds */
   --dark-cream: #CFDEC8;      /* darker cream for borders */
@@ -302,4 +303,53 @@ nav {
 @media (max-width: 900px) {
   .nav-hamburger { display: flex; }
   .nav-tabs { display: none; }
+}
+
+/* ── Mobile icon bar ─────────────────────────────────────────── */
+.nav-mobile-icons {
+  display: none;
+  gap: 2px;
+}
+
+@media (max-width: 900px) {
+  .nav-mobile-icons {
+    display: flex;
+  }
+  .nav-hamburger { display: none; }
+}
+
+.nav-mobile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--forest-soft);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 4px 4px 0 0;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-mobile-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-mobile-icon .nav-icon-education {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-mobile-icon:hover {
+  color: var(--forest-light);
+  background: rgba(53, 79, 82, 0.06);
+}
+
+.nav-mobile-icon.active {
+  color: var(--forest-mid);
+  border-bottom: 2px solid var(--forest-mid);
 }

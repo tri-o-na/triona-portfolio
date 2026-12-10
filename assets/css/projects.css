@@ -49,6 +49,8 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .project-card {
@@ -62,6 +64,8 @@
   align-items: stretch;
   transition: box-shadow 0.25s, transform 0.2s;
   position: relative;
+  width: 100%;
+  max-width: 100%;
 }
 
 .project-card:hover {
@@ -75,9 +79,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 110px;
-  width: 110px;
-  height: 110px;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
   overflow: hidden;
   border-bottom: none;
   border-right: 1px solid var(--border);
@@ -224,7 +228,7 @@
 }
 
 .project-body {
-  padding: 16px 18px;
+  padding: 12px 14px;
 }
 
 .project-number {
@@ -236,19 +240,19 @@
 }
 
 .project-title {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: var(--forest-deep);
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.2;
 }
 
 .project-desc {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: var(--forest-mid);
-  font-size: 12.5px;
-  line-height: 1.65;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .project-tags {
@@ -446,6 +450,12 @@ a.project-card {
 
   .project-body {
     width: 100%;
+  }
+
+  .projects-row {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
 }
 
@@ -722,18 +732,48 @@ a.project-card {
 
 @media (max-width: 600px) {
   .detail-header {
-    flex-direction: column;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .detail-header-text {
+    flex: 1;
   }
   .detail-header-image {
     flex: 0 0 auto;
-    width: 100%;
-    max-height: 220px;
+    width: 80px;
+    max-height: 80px;
     aspect-ratio: unset;
   }
   .detail-header-image img {
-    max-height: 220px;
+    max-height: 80px;
     object-fit: contain;
     object-position: center;
+  }
+  
+  /* Tech stack as pills on mobile */
+  .detail-tech-group {
+    margin-bottom: 8px;
+  }
+  .detail-tech-category {
+    display: none; /* Hide category labels on mobile */
+  }
+  .detail-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-left: 0;
+    margin: 0;
+  }
+  .detail-tech-list li {
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--forest-mid);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    list-style: none;
   }
 }
 
@@ -978,6 +1018,34 @@ a.project-card {
 
 .proj-custom-select[aria-expanded="true"] .pcs-arrow {
   transform: rotate(180deg);
+}
+
+.pcs-selected-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.pcs-selected-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.pcs-selected-icon svg {
+  width: 10px;
+  height: 10px;
+  color: var(--forest-deep);
+}
+
+.pcs-selected-icon img {
+  width: 10px;
+  height: 10px;
+  object-fit: contain;
 }
 
 .pcs-dropdown {
