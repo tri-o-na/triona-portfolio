@@ -13,6 +13,15 @@ document.addEventListener("DOMContentLoaded", () => {
     return parts.join(" · ");
   }
 
+  function getDisplayIdWithoutSchool(p) {
+    const yearMap   = { y1: "Y1", y2: "Y2", intern: "INT" };
+    const parts = [
+      yearMap[p.year]     || (p.year ? p.year.toUpperCase() : ""),
+      p.term              || "",
+    ].filter(Boolean);
+    return parts.join(" · ");
+  }
+
   const params    = new URLSearchParams(window.location.search);
   const projectId = params.get("id");
   const project   = PORTFOLIO.projects.find(p => getDisplayId(p) === projectId);
@@ -54,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("detail-breadcrumb-title").textContent = project.title;
 
   // ── ③ Header ──────────────────────────────────────────────
-  document.getElementById("detail-id").textContent = project.id;
+  document.getElementById("detail-id").textContent = getDisplayIdWithoutSchool(project);
   document.getElementById("detail-title").textContent = project.title;
   document.getElementById("detail-school-badge").textContent =
     schoolLabels[project.school] || project.school;
@@ -72,6 +81,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("detail-tags").innerHTML =
     project.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+  // Add tech stack tags to detail tags (mobile-friendly)
+  const tech = project.tech || {};
+  let allTech = [...new Set([
+    ...(tech.languages || []),
+    ...(tech.frameworks || []),
+    ...(tech.databases || []),
+    ...(tech.apis || []),
+    ...(tech.infra || []),
+    ...(tech.tools || [])
+  ])];
+
+  // Combine HTML and CSS into HTML/CSS
+  const hasHtml = allTech.some(t => t.toLowerCase() === "html");
+  const hasCss = allTech.some(t => t.toLowerCase() === "css");
+  if (hasHtml && hasCss) {
+    allTech = allTech.filter(t => t.toLowerCase() !== "html" && t.toLowerCase() !== "css");
+    allTech.unshift("HTML/CSS");
+  }
+
+  const techTags = allTech.map(t => `<span class="tag tech-tag">${t}</span>`).join("");
+  document.getElementById("detail-tags").innerHTML += techTags;
 
   // ── ④ Description ─────────────────────────────────────────
   document.getElementById("detail-full-desc").innerHTML =
@@ -225,7 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <ul class="detail-tech-list">${vals.map(v => `<li>${v}</li>`).join("")}</ul>
         </div>`
       ).join("");
-    techWrap.style.display = "block";
+    // Only show sidebar tech on desktop (901px+)
+    if (window.innerWidth > 900) {
+      techWrap.style.display = "block";
+    }
   }
 
   // ── Relevant For ─────────────────────────────────────────

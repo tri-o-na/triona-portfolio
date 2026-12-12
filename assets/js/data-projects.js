@@ -56,7 +56,7 @@ const PROJECT_DATA = [
             icon: "design", iconLabel: "WEB",
             filters: ["fullstack", "design", "backend"],
             relevantFor: ["Full-Stack Dev", "Back-End Dev", "Web Dev", "UI/UX"],
-            tags: ["Client Project", "Group Project"],
+            tags: ["Client", "Group"],
             tech: { languages: ["Python"], frameworks: ["Node.js"], apis: ["Gemini API"], databases: ["SQL"] },
             myRole: `<ul>
               <li>Led the reflections feature with two main components:
@@ -95,7 +95,7 @@ const PROJECT_DATA = [
             icon: "cloud", iconLabel: "CLD",
             filters: ["fullstack", "cloud", "design"],
             relevantFor: ["Cloud & DevOps", "Full-Stack Dev", "Web Dev", "UI/UX"],
-            tags: ["Group Project"],
+            tags: ["Group"],
             tech: { languages: ["JavaScript", "HTML", "CSS"], databases: ["Firestore"], apis: ["Firebase"], infra: ["Docker", "Kubernetes"] },
             myRole: `<ul>
               <li>Owned the flashcards feature end to end, building create, read, update, and delete functions along with skip, flip, and completion interactions.</li>
@@ -153,7 +153,7 @@ const PROJECT_DATA = [
             `,
             icon: "iot", iconLabel: "IOT",
             relevantFor: ["Embedded Dev", "IoT Dev"],
-            tags: ["Group Project", "IoT"],
+            tags: ["Group", "IoT"],
             tech: { languages: ["C"], apis: ["MQTT"], infra: ["Raspberry Pi Pico"] },
             myRole: `<ul>
               <li>Wrote the core line following logic to keep the robot centered on track using sensor feedback and motor control.</li>
@@ -197,7 +197,7 @@ const PROJECT_DATA = [
             `,
             icon: "design", iconLabel: "UX",
             relevantFor: ["UI/UX", "Front-End Dev"],
-            tags: ["Group Project", "UI/UX", "HCI"],
+            tags: ["Group", "UI/UX", "HCI"],
             tech: { tools: ["Figma"] },
             myRole: `<ul>
               <li>Ran surveys with SIT students to gauge interest and gather feedback on potential app features.</li>
@@ -233,7 +233,7 @@ const PROJECT_DATA = [
             `,
             icon: "design", iconLabel: "MOB",
             relevantFor: ["Mobile Dev", "Front-End Dev", "UI/UX"],
-            tags: ["Group Project", "Agile"],
+            tags: ["Group", "Agile"],
             tech: { languages: ["Kotlin"], frameworks: ["Jetpack Compose"], apis: ["Firebase Auth", "Firestore"], infra: ["Android SDK"], tools: ["CI/CD"] },
             myRole: `<ul>
               <li>Researched and built the onboarding quiz that identifies a users learning style using the VARK model (Visual, Aural, Read/write, Kinesthetic).</li>
@@ -262,7 +262,7 @@ const PROJECT_DATA = [
             <p> I focused on the Cross-Environment Validation and creating the final architectural diagram </p>`,
             icon: "data", iconLabel: "DA",
             relevantFor: ["Data Engineer", "AI / ML"],
-            tags: ["Group Project", "Data Analytics"],
+            tags: ["Group", "Data Analytics"],
             tech: { languages: ["Python"], frameworks: ["scikit-learn"] },
             myRole: `<ul>
               <li>Led cross environment validation and visualization, comparing model performance between regression and classification approaches.</li>
@@ -299,7 +299,7 @@ const PROJECT_DATA = [
             `,
             icon: "iot", iconLabel: "IOT",
             relevantFor: ["IoT Dev", "Embedded Dev"],
-            tags: ["Group Project", "IoT"],
+            tags: ["Group", "IoT"],
             tech: { languages: ["C++"], infra: ["Arduino"] },
             myRole: ``,
             image: "",
@@ -328,7 +328,7 @@ const PROJECT_DATA = [
             fullDesc: ``,
             icon: "systems", iconLabel: "SYS",
             relevantFor: ["Systems Dev", "Embedded Dev"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["C", "Assembly"], infra: ["Raspberry Pi"] },
             myRole: `
               <p>Developed Assembly language code on the Raspberry Pi platform to calculate DRAM capacity based on user inputs:</p>
@@ -365,7 +365,7 @@ const PROJECT_DATA = [
             `,
             icon: "systems", iconLabel: "SYS",
             relevantFor: ["Systems Dev", "Back-End Dev", "UI/UX"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["C"] },
             myRole: `<ul>
               <li>Designed the graphical interface for all screens, focusing on the home screen layout and visual hierarchy.</li>
@@ -394,7 +394,7 @@ const PROJECT_DATA = [
             `,
             icon: "iot", iconLabel: "NET",
             relevantFor: ["IoT Dev", "Network Engineer"],
-            tags: ["Group Project", "IoT", "Networking"],
+            tags: ["Group", "IoT", "Networking"],
             tech: { infra: ["Raspberry Pi", "Cisco Packet Tracer"] },
             myRole: `<ul>
               <li>Sourced and tested hardware components to ensure compatibility and reliability for the sensor network.</li>
@@ -427,7 +427,7 @@ const PROJECT_DATA = [
             `,
             icon: "data", iconLabel: "ALG",
             relevantFor: ["Back-End Dev", "Data Engineer"],
-            tags: ["Group Project", "Algorithms"],
+            tags: ["Group", "Algorithms"],
             tech: { languages: ["Python"], frameworks: ["Kivy"], tools: ["JSON"] },
             myRole: `<ul>
               <li>Designed a custom shortest path algorithm inspired by Floyd Warshall that ranks routes by distance, price, and layover count.</li>
@@ -450,7 +450,7 @@ const PROJECT_DATA = [
             fullDesc: "This project involved the design and implementation of a Hospital Management System using the object-oriented programming paradigm in Java. Working within a large group of 12 that was subdivided into two six-student programming teams, the project was split into two phases. Phase 1 focused on individual teams developing an automatically assigned core module of the system, including producing a detailed technical report with usage explanation and Javadoc documentation. Phase 2 required the two programming teams in the larger group to consolidate their work into a single main program and integrate two additional modules selected from four modules provided by other groups in an executable object format. This emphasized real-world software development challenges, such as integrating black-box components, effective communication, and collaborative design.",
             icon: "backend", iconLabel: "OOP",
             relevantFor: ["Back-End Dev", "Full-Stack Dev"],
-            tags: ["Group Project", "OOP"],
+            tags: ["Group", "OOP"],
             tech: { languages: ["Java Programming"], infra: ["Eclipse IDE"] },
             myRole: `<ul>
               <li>Developed the admin appointment system with filtering by date, doctor, and patient to simplify scheduling queries.</li>
@@ -474,7 +474,7 @@ const PROJECT_DATA = [
             icon: "design", iconLabel: "WEB",
             filters: ["fullstack", "design", "backend"],
             relevantFor: ["Back-End Dev", "Full-Stack Dev", "Web Dev"],
-            tags: ["Group Project"],
+            tags: ["Group"],
             tech: { languages: ["Rust"], frameworks: ["Actix"], databases: ["SQLite"] },
             myRole: ``,
             image: "",
@@ -495,7 +495,7 @@ const PROJECT_DATA = [
             icon: "backend", iconLabel: "DB",
             filters: ["fullstack", "backend"],
             relevantFor: ["Back-End Dev", "Full-Stack Dev", "UI/UX"],
-            tags: ["Group Project"],
+            tags: ["Group"],
             tech: { languages: ["Rust", "TypeScript"], frameworks: ["Next.js", "Actix"], databases: ["SQL", "NoSQL", "MongoDB", "ClickHouse"] },
             myRole: `<ul>
               <li>Designed the dashboard using ClickHouse DB, delivering real time cryptocurrency tables with price, daily change percentage, and sparkline graphs for one day and seven day trends.</li>
@@ -521,7 +521,7 @@ const PROJECT_DATA = [
             fullDesc: "",
             icon: "systems", iconLabel: "SYS",
             relevantFor: ["Systems Dev", "Back-End Dev"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["Python", "Bash"] },
             myRole: "My primary contribution to this Operating Systems project was Question 2, a comprehensive programming assignment that required developing solutions for several tasks using two distinct scripting environments: Linux Bash shell script and Python. I was responsible for creating the required programs, such as one to check if a user-keyed-in number is prime, in both a self-developed Bash script and a self-developed Python function. The core of the project involved a rigorous, comparative analysis of these programming approaches. Specifically, assessing the similarities, differences, advantages, and weaknesses between the codes I developed versus those generated by Generative AI (GenAI), evaluating factors like code structure, efficiency, and the time spent on development. This comparative study reinforced my understanding of OS command automation and high-level language capabilities, and provided valuable insights into the effective use of AI tools in software development.",
             image: "",
@@ -551,7 +551,7 @@ const PROJECT_DATA = [
             `,
             icon: "design", iconLabel: "OIP",
             relevantFor: ["UI/UX"],
-            tags: ["Group Project", "Design Thinking", "HCI", "OIP"],
+            tags: ["Group", "Design Thinking", "HCI", "OIP"],
             tech: { tools: ["Design Thinking"] },
             myRole: `<ul>
               <li>Researched security camera system requirements and industry standards for airport surveillance.</li>
@@ -594,7 +594,7 @@ const PROJECT_DATA = [
               <p><b>Final Product:</b>  A completed and functional Music Player application, which follows closely the Hi-Fi design, planned and designed in Adobe XD.</p>`,
             icon: "design", iconLabel: "MOB",
             relevantFor: ["Mobile Dev", "UI/UX"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["Java Programming"], infra: ["Android Studio"], tools: ["Adobe XD"] },
             myRole: ``,
             image: "assets/images/COMT-Clarity.jpeg",
@@ -618,7 +618,7 @@ const PROJECT_DATA = [
             icon: "design", iconLabel: "WEB",
             filters: ["fullstack", "design", "backend"],
             relevantFor: ["Full-Stack Dev", "Front-End Dev", "Web Dev", "UI/UX"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["JavaScript", "HTML", "CSS"], databases: ["SQL"], tools: ["Adobe XD"] },
             myRole: ``,
             image: "assets/images/CDEV-Review.hut.jpeg",
@@ -652,7 +652,7 @@ const PROJECT_DATA = [
               </ul>`,
             icon: "iot", iconLabel: "NET",
             relevantFor: ["Network Engineer", "IoT Dev"],
-            tags: ["Individual Project", "Networking"],
+            tags: ["Individual", "Networking"],
             tech: { infra: ["Cisco Packet Tracer"] },
             myRole: ``,
             image: "assets/images/NETY-NetworkDiagram.jpg",
@@ -695,7 +695,7 @@ const PROJECT_DATA = [
             ,
             icon: "ai", iconLabel: "AI",
             relevantFor: ["AI / ML", "Back-End Dev"],
-            tags: ["Pair Project", "NLP", "ML"],
+            tags: ["Pair", "NLP", "ML"],
             tech: { languages: ["Python"], frameworks: ["Django", "LlamaIndex"], databases: ["SQLite"], apis: ["LLMs", "OCR"] },
             myRole: `<ul>
               <li>Took over the system from the original development team alongside one other intern, conducting a full audit of the existing architecture to understand and document the end-to-end pipeline.</li>
@@ -743,7 +743,7 @@ const PROJECT_DATA = [
               </ul>`,
             icon: "design", iconLabel: "MOB",
             relevantFor: ["Mobile Dev", "Front-End Dev", "UI/UX"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["Dart"], frameworks: ["Flutter"], apis: ["Firebase Auth", "Firestore"], infra: ["Android Studio"], tools: ["Adobe XD"] },
             myRole: ``,
             image: "assets/images/MBAP-Readium.jpeg",
@@ -773,7 +773,7 @@ const PROJECT_DATA = [
             icon: "design", iconLabel: "WEB",
             filters: ["fullstack", "design", "backend"],
             relevantFor: ["Full-Stack Dev", "Front-End Dev", "Web Dev", "UI/UX"],
-            tags: ["Individual Project"],
+            tags: ["Individual"],
             tech: { languages: ["JavaScript", "HTML", "CSS"], frameworks: ["Angular", "Node.js"], databases: ["MongoDB"], tools: ["Adobe XD"] },
             myRole: ``,
             image: "assets/images/FWEB-Clotho.jpeg",
@@ -808,7 +808,7 @@ const PROJECT_DATA = [
             icon: "cloud", iconLabel: "CLD",
             filters: ["fullstack", "cloud", "design"],
             relevantFor: ["Cloud & DevOps", "Full-Stack Dev", "Web Dev", "UI/UX"],
-            tags: ["Individual Project", "Cloud"],
+            tags: ["Individual", "Cloud"],
             tech: { languages: ["JavaScript"], databases: ["AWS DynamoDB", "AWS S3"], apis: ["AWS S3", "AWS API Gateway"], infra: ["AWS"], tools: ["Adobe XD", "Postman"] },
             myRole: ``,
             image: "assets/images/CADV-eleganceia.png",
@@ -861,7 +861,7 @@ const PROJECT_DATA = [
             </ul>`,
             icon: "iot", iconLabel: "IOT",
             relevantFor: ["IoT Dev", "Cloud & DevOps"],
-            tags: ["Individual Project", "IoT", "Cloud"],
+            tags: ["Individual", "IoT", "Cloud"],
             tech: { languages: ["JavaScript"], databases: ["AWS DynamoDB"], apis: ["AWS Lambda", "AWS SNS"], infra: ["AWS"] },
             myRole: ``,
             image: "assets/images/ITAD-ArchitecturalDiagram.png",
@@ -897,7 +897,7 @@ const PROJECT_DATA = [
             icon: "backend", iconLabel: "DEV",
             filters: ["fullstack", "backend", "cloud"],
             relevantFor: ["Cloud & DevOps", "Back-End Dev", "UI/UX"],
-            tags: ["Pair Project", "DevOps"],
+            tags: ["Pair", "DevOps"],
             tech: { languages: ["Java Programming", "CSS"], infra: ["Eclipse IDE"], tools: ["Jenkins", "Selenium", "Jira", "JUnit", "Adobe XD"] },
             myRole: `<ul>
               <li>Designed the user interface for the entire website, ensuring consistent styling and clear navigation.</li>
@@ -934,7 +934,7 @@ const PROJECT_DATA = [
             <p><b>Final Product: </b> A completed and functional Diamond Prediction Web Application, which predicts the price of a diamond with the given specifications.</p>`,
             icon: "ai", iconLabel: "ML",
             relevantFor: ["AI / ML", "Data Engineer"],
-            tags: ["Individual Project", "ML"],
+            tags: ["Individual", "ML"],
             tech: { languages: ["Python", "HTML", "CSS"], frameworks: ["scikit-learn"], tools: ["JupyterLab"] },
             myRole: ``,
             image: "assets/images/MLDP-RadiantRocks.png",

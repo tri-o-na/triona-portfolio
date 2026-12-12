@@ -144,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="skill-group-header">
           <span class="skill-group-icon">${icon}</span>
           <span class="skill-group-title">${title}</span>
+          <span class="collapse-icon">▼</span>
           <span class="skill-group-count">${tags.length}</span>
         </div>
         ${bodyHtml}
@@ -166,4 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
     .join("");
 
   grid.innerHTML = pairedHtml + categoriesHtml;
+
+  // ── Collapsible functionality (mobile only) ─────────────────────
+  document.querySelectorAll(".skill-group-header").forEach(header => {
+    header.addEventListener("click", () => {
+      if (!window.matchMedia("(max-width: 600px)").matches) return;
+      const group = header.closest(".skill-group");
+      group.classList.toggle("collapsed");
+    });
+  });
 });

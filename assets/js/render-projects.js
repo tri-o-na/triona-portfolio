@@ -76,12 +76,47 @@ document.addEventListener("DOMContentLoaded", () => {
   // ── Card builder ─────────────────────────────────────────
   function projectCard(p) {
     const displayId  = getDisplayId(p);
-    const tags       = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+    // Filter out Group, Pair, Individual tags since they're now in school text
+    const filteredTags = (p.tags || []).filter(t => 
+      !["Group", "Pair", "Individual"].includes(t)
+    );
+    const tags       = filteredTags.map(t => `<span class="tag">${t}</span>`).join("");
     const ongoingTag = p.ongoing ? `<span class="tag ongoing">Ongoing</span>` : "";
-    const schoolBadge = `<span class="card-school-badge ${p.school}">${schoolLabels[p.school] || p.school}</span>`;
-    const moduleLabel = p.moduleName
-      ? `<div class="project-module">${p.moduleName}</div>`
-      : "";
+    
+    const yearMap = { y1: "Y1", y2: "Y2", intern: "INT" };
+    const yearLabel = yearMap[p.year] || p.year.toUpperCase();
+    
+    // Determine group type from tags
+    let groupType = "Group";
+    if (p.tags && p.tags.includes("Individual")) {
+      groupType = "Individual";
+    } else if (p.tags && p.tags.includes("Pair")) {
+      groupType = "Pair";
+    }
+    
+    const schoolText = `<div class="project-school-text">${schoolLabels[p.school] || p.school} · ${yearLabel} · ${groupType}</div>`;
+
+    // Get tech stack tags (max 4)
+    const tech = p.tech || {};
+    let allTech = [...new Set([
+      ...(tech.languages || []),
+      ...(tech.frameworks || []),
+      ...(tech.databases || []),
+      ...(tech.apis || []),
+      ...(tech.infra || []),
+      ...(tech.tools || [])
+    ])];
+
+    // Combine HTML and CSS into HTML/CSS (counts as 2 tags)
+    const hasHtml = allTech.some(t => t.toLowerCase() === "html");
+    const hasCss = allTech.some(t => t.toLowerCase() === "css");
+    if (hasHtml && hasCss) {
+      allTech = allTech.filter(t => t.toLowerCase() !== "html" && t.toLowerCase() !== "css");
+      allTech.unshift("HTML/CSS");
+    }
+
+    allTech = allTech.slice(0, 4);
+    const techTags = allTech.map(t => `<span class="tag tech-tag">${t}</span>`).join("");
 
     const hasImage = !!p.image;
 
@@ -129,14 +164,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="project-thumb">${thumb}</div>
         <div class="project-body">
           ${inlineImage}
-          <div class="project-number-row">
-            <span class="project-number">${displayId}</span>
-            ${schoolBadge}
+          ${schoolText}
+          <div class="project-title-row">
+            <div class="project-title">${p.title}</div>
           </div>
-          ${moduleLabel}
-          <div class="project-title">${p.title}</div>
           <div class="project-desc">${p.desc}</div>
-          <div class="project-tags">${ongoingTag}${tags}</div>
+          <div class="project-tags">${ongoingTag}${tags}${techTags}</div>
         </div>
       </a>`;
   }

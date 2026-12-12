@@ -41,6 +41,10 @@
   border-bottom: 1px solid var(--border);
 }
 
+.skill-group-header .collapse-icon {
+  display: none;
+}
+
 .skill-group-icon {
   color: var(--forest-mid);
   font-size: 14px;
@@ -134,5 +138,32 @@
   }
   .skill-cols {
     grid-template-columns: 1fr;
+  }
+
+  .skill-group-header {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .skill-group-header .collapse-icon {
+    display: inline;
+    margin-left: auto;
+    color: var(--forest-light);
+    transition: transform 0.2s;
+  }
+
+  .skill-group.collapsed .collapse-icon {
+    transform: rotate(90deg);
+  }
+
+  .skill-group.collapsed .skill-list,
+  .skill-group.collapsed .skill-cols {
+    display: none;
+  }
+
+  .skill-group.collapsed .skill-group-header {
+    margin-bottom: 0;
+    padding-bottom: 16px;
+    border-bottom: none;
   }
 }

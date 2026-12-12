@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Stats bar (bottom)
-  const EXCLUDED_TAGS = ["Client Project", "OIP", "Glasgow"];
+  const EXCLUDED_TAGS = ["Client", "OIP", "Glasgow"];
   const techCount = Array.isArray(PORTFOLIO.projects)
     ? new Set(
         PORTFOLIO.projects
