@@ -69,7 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Use tags from matched projects as subtitle, fall back to data.js subtitle
       const allTags = [...new Set(projects.flatMap(p => p.tags || []))];
-      const subtitle = allTags.length ? allTags.join(", ") : m.subtitle;
+      const projectTech = [...new Set(projects.flatMap(p =>
+        Object.values(p.tech || {}).flat()
+      ))];
+      const subtitle = m.subtitle === "In Progress" && projectTech.length
+        ? projectTech.join(", ")
+        : allTags.length ? allTags.join(", ") : m.subtitle;
 
       return `
         <div class="course-item">

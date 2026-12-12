@@ -980,7 +980,7 @@ const PROJECT_DATA = [
             <br>
             <p><b>Final Product:</b> A completed and functional Dog Review Web Application</p>`,
             icon: "backend", iconLabel: "DEV",
-            filters: ["fullstack", "backend", "cloud"],
+            filters: ["fullstack", "backend"],
             relevantFor: ["Cloud & DevOps", "Back-End Dev", "UI/UX"],
             tags: ["Pair", "DevOps"],
             tech: { languages: ["Java Programming", "CSS"], infra: ["Eclipse IDE"], tools: ["Jenkins", "Selenium", "Jira", "JUnit", "Adobe XD"] },

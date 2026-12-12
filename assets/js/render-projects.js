@@ -41,7 +41,14 @@ document.addEventListener("DOMContentLoaded", () => {
       termOrder(p.term)
     );
   }
-  const sortedProjects = [...PORTFOLIO.projects].sort((a, b) => sortKey(b) - sortKey(a));
+  function categoryDotCount(p) {
+    const categoryCount = projectFilters(p).length;
+    const mobileCount = p.relevantFor?.some(r => r.toLowerCase().includes("mobile")) ? 1 : 0;
+    return categoryCount + mobileCount;
+  }
+  const sortedProjects = [...PORTFOLIO.projects].sort((a, b) =>
+    categoryDotCount(b) - categoryDotCount(a) || sortKey(b) - sortKey(a)
+  );
 
   // Debug: Log IoT projects order
   console.log("IoT projects in sorted order:",

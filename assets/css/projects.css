@@ -282,7 +282,7 @@
 .tag {
   padding: 3px 10px;
   border-radius: 20px;
-  background: var(--cream);
+  background: var(--border);
   color: var(--forest-mid);
   font-family: var(--mono);
   font-size: 10px;
@@ -295,7 +295,7 @@
 }
 
 .tag.tech-tag {
-  background: var(--border);
+  background: var(--cream);
   color: var(--forest-mid);
 }
 
