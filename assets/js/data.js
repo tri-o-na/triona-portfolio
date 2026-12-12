@@ -99,7 +99,6 @@ var PORTFOLIO = {
     { school:"sit", year:"y2", term:"T2", title:"Data Analytics",                          subtitle:"Python, Charts, Data Analytics" },
     { school:"sit", year:"y2", term:"T3", title:"Information Visualisation",               subtitle:"In Progress" },
     { school:"sit", year:"y2", term:"T3", title:"Machine Learning",                        subtitle:"In Progress" },
-    { school:"sit", year:"y2", term:"T3", title:"Special Topics in Emerging Technologies", subtitle:"In Progress" },
     { school:"sit", year:"y2", term:"T3", title:"Cyber Security Fundamentals",             subtitle:"In Progress" },
     // TP Year 1
     { school:"tp", year:"y1", term:"S1", title:"Computational Thinking",       subtitle:"Android Studio, Java, Adobe XD" },

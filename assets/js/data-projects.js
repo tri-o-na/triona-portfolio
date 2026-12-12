@@ -273,8 +273,8 @@ const PROJECT_DATA = [
             githubLink: "https://github.com/tri-o-na/DATA-UWBLocalisation",
             extraLinks: [
               { label: "Final Presentation Video", url: "https://drive.google.com/file/d/1nr40WPabd7Jo0egA-fCy7gxCdnnYasjQ/view?usp=sharing" , caption: `` },
+              { label: "Final Overleaf Short Report", url: "https://drive.google.com/file/d/1c6vQfdKC0By-d40ZELhi5o9UxUZrS8a7/view?usp=sharing" , caption: `` },
               { label: "Final Report", url: "https://drive.google.com/file/d/1Fr0Z1wqfundEyxLKvYqSpoU2IcqUpocS/view?usp=sharing" , caption: `` },
-              { label: "", url: "" , caption: `` },
               { label: "", url: "" , caption: `` },
 
             ],
@@ -311,6 +311,91 @@ const PROJECT_DATA = [
               { label: "Final Presentation", url: "" , caption: `` },
               { label: "Final Poster", url: "https://drive.google.com/file/d/1PBT5kEW7zzKLwODzhtgy0v0YB6CHOj0O/view?usp=sharing" , caption: `` },
 
+            ],
+          },
+          {
+            type: "Data & Algorithms",
+            id: "SIT · Y2 · T3", term: "Tri 3",
+            title: "Visualizing Inflation Surge in the U.S.",
+            moduleName: "Information Visualisation",
+            moduleCode: "IV",
+            desc: "Critique and redesign a chart on U.S. inflation using trends over time and category comparisons.",
+            fullDesc: `<p>For Information Visualisation, our team (Team Springgreen) was tasked with running a full visualisation redesign: pick a published news chart, critique it, write a design brief, prepare the data, rebuild the chart, and present everything as a poster. The brief had to name a specific audience and analytical task, and every design choice had to link back to that task.</p>
+              <p>We chose Pew Research Center's ordered bar chart of the biggest US consumer price increases between December 2020 and December 2021. Our critique found that it mixed actual prices with price indexes, left items ungrouped, used one colour for every bar, and had no shared baseline, so bars looked more comparable than they really were.</p>
+              <p>Our redesign was aimed at general readers of the original article. We replaced the single bar chart with a line chart showing how prices evolved, plus faceted bar charts for three categories: essential food, energy and utilities, and vehicles and travel. Every chart uses a shared January 2020 baseline and direct labels, so readers can compare without a legend. The data came from the U.S. Bureau of Labor Statistics and was cleaned and transformed by the team.</p>
+              `,
+            icon: "data", iconLabel: "DA",
+            relevantFor: ["Data Engineer"],
+            tags: ["Group"],
+            tech: { tools: ["Quarto", "Positron"] },
+            myRole: `<ul>
+              <li>Helped the team decide on the visualisation to use, moving from one ordered bar chart to a line chart with faceted sub-charts grouped by category.</li>
+              <li>Worked out how to present the story: an overview line chart for the trend over time, then per-category bar charts for the fastest-rising items.</li>
+              <li>Designed and put together the final poster, bringing the original chart, critique, design brief, redesign, data source and references into one page.</li>
+            </ul>`,
+            image: "assets/images/IV-FinalCharts.png",
+            githubLink: "https://github.com/tri-o-na/IV-InflationSurge",
+            extraLinks: [
+              { label: "Final Poster", url: "https://drive.google.com/file/d/1L-O4HaLvK2PonFe8r42H6M8i87X1atjy/view?usp=sharing" , caption: `` },
+              { label: "Final Quarto Document", url: "https://drive.google.com/file/d/1qbuuGFsN7I4oYrNcG7LQJmXpiarLf3T1/view?usp=sharing" , caption: `` },
+              { label: "", url: "" , caption: `` },
+
+            ],
+          },
+          {
+            type: "AI & Machine Learning",
+            id: "SIT · Y2 · T3", term: "Tri 3",
+            title: "Aerial Image Classification using Deep Learning",
+            moduleName: "Machine Learning",
+            moduleCode: "ML",
+            desc: "Translating deep learning concepts into practice by solving a real-world computer vision problem.",
+            fullDesc: `<p>In Machine Learning, our team was given a real-world computer vision problem: classifying aerial imagery. Each team received its own partition of a 38-category aerial benchmark, made up of four visually confusable classes (ours were oil and gas fields, oil wells, solar panels and storage tanks), with 700 training images and 100 held-out validation images per class.</p>
+              <p>We had to build a complete machine learning pipeline: problem framing, exploratory data analysis, data preparation and augmentation, training and hyper-parameter tuning, and evaluation with accuracy, precision, recall, F1-score and confusion matrices. The team had to implement several deep learning approaches (at least one per member), compare their strengths and weaknesses, and package the best model in a Docker container with an inference endpoint that returns a predicted label and confidence scores. The deliverables were code, a report, slides and a video.</p>
+              <p>I built the baseline: a custom CNN trained from scratch with no pretrained weights, to see how far a simple model could go before moving to more advanced approaches. On the internal validation set it reached 99.82% accuracy, misclassifying just one of 560 images.</p>
+              `,
+            icon: "ai", iconLabel: "ML",
+            relevantFor: ["Data Engineer", "AI / ML"],
+            tags: ["Group", "ML"],
+            tech: { languages: ["Python"], tools: ["Jupyter Notebook"], infra: ["Docker"] },
+            myRole: `<ul>
+              <li>Designed and trained a custom CNN from scratch as the team's baseline model.</li>
+              <li>Set up reproducible training: an 80/20 train and validation split with a fixed seed (42), augmentation (flips, rotation up to 15°, colour jitter) and 224×224 ImageNet-normalised inputs, keeping the held-out set out of training entirely.</li>
+              <li>Trained for 40 epochs with Adam (learning rate 1e-3, weight decay 1e-4), cosine annealing and cross-entropy loss, and kept the best checkpoint by internal validation accuracy.</li>
+              <li>Evaluated with precision, recall, F1-score and a confusion matrix. The only error was one storage tank predicted as an oil and gas field.</li>
+              <li>Analysed the approach's strengths (simple, lightweight, strong baseline) and weaknesses (needs enough data, no attention mechanism, may not hold up on harder class splits).</li>
+            </ul>`,
+            image: "",
+            githubLink: "https://github.com/tri-o-na/ML-AerialImageClassification",
+            extraLinks: [
+              { label: "Final Presentation Video", url: "https://drive.google.com/file/d/1hSOs-l4d9LHDmCi6305jRQQqtQr_r5XE/view?usp=sharing" , caption: `` },
+              { label: "Final Report", url: "https://drive.google.com/file/d/1UmPlRqMtyhnYoD9z2q55dNd0t_aGGdli/view?usp=sharing" , caption: `` },
+              { label: "", url: "" , caption: `` },
+              { label: "", url: "" , caption: `` },
+
+            ],
+          },
+          {
+            type: "Systems & Security",
+            id: "SIT · Y2 · T3", term: "Tri 3",
+            title: "Data-Driven Security Analysis and Defensive Response",
+            moduleName: "Cyber Security Fundamentals",
+            moduleCode: "CYBER",
+            desc: "Analyze authentication logs with Python to assess security risks and develop a prioritized defensive response.",
+            fullDesc: `<p>In this group mini-project, we analyzed authentication-log evidence to reason about cyber security risks and defensive responses. For Part 1, we used Python to examine an assigned <code>auth.log</code> extract and produce reproducible evidence, visualizations, an asset-focused risk matrix, and an initial response recommendation.</p>
+              <p>For Part 2, we built on a prioritized risk or finding from the analysis and developed a technical defensive response. The work emphasized evidence-based interpretation, reproducibility, risk prioritization, and clear communication.</p>`,
+            icon: "systems", iconLabel: "SEC",
+            relevantFor: ["Security Engineer", "Cybersecurity", "Systems Dev", "Data Engineer"],
+            tags: ["Group", "Cybersecurity"],
+            tech: { languages: ["Python"], tools: ["pandas", "matplotlib", "numpy"] },
+            myRole: `<ul>
+              <li>Built the core <code>analysis.py</code> logic to parse the log, identify failed and successful authentication events, and extract usernames, IP addresses, and timestamps.</li>
+              <li>Defined and documented how ambiguous or malformed log lines are handled.</li>
+              <li>Produced clean, structured data for the rest of the group's analysis.</li>
+              <li>Documented how the data was parsed and verified in the README.</li>
+            </ul>`,
+            githubLink: "https://github.com/tri-o-na/CYBER-SecurityAnalysis-DefenseResponse",
+            extraLinks: [
+              { label: "Final Report", url: "https://drive.google.com/file/d/1lrdfc2r295tlBjPeHTlPl5e_6SWmi0Mh/view?usp=sharing", caption: `` },
             ],
           },
         ],
