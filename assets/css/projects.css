@@ -1164,7 +1164,7 @@ a.project-card {
 }
 
 .pcs-option:hover {
-  background: rgba(181,203,168,0.35);
+  background: color-mix(in srgb, var(--leaf) 35%, transparent);
 }
 
 .pcs-option.selected {

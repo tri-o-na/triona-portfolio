@@ -1,20 +1,16 @@
 :root {
-  /* ── Core surfaces ───────────────────────────────────────────── */
-  --cream: #dce8d5;           /* richer sage — card/panel backgrounds */
-  --warm-white: #f5f7f2;      /* crisp white with subtle green tint — page background */
- 
-  /* ── Ink / Borders  ──────────────────────────────────────────────── */
-  --ink: #000;             
-  --border: #c2d4bb;          /* sage mist — slightly richer */
- 
-  /* ── Extended palette (used in component CSS) ────────────────── */
-  --forest-deep: #1a2e28;     /* darkest — hover states, hero right panel */
-  --forest-mid: #2d4a40;      /* primary accent alias */
-  --forest-light: #52796f;    /* secondary accent alias */
-  --forest-soft: #4a6e63;     /* middle ground between mid and light */
-  --stone: #7a9e8e;           /* icons, tags, neutral mid-green */
-  --leaf: #b5cba8;            /* highlight backgrounds */
-  --dark-cream: #CFDEC8;      /* darker cream for borders */
+  --warm-white: #f9f8fc;
+  --cream: #dcd5e8;
+  --dark-cream: #d0c8de;
+  --border: #c4bbd4;
+  --leaf: #b5a8cb;
+  --nav-hover: #a79ec1;
+  --stone: #7d74a4;
+  --forest-light: #564b80;
+  --forest-soft: #4d4474;
+  --forest-mid: #302d4a;
+  --forest-deep: #1c1a2e;
+  --ink: #000;
 
   /* ── Pastel Rainbow ────────────────────────────────────── */
   --pastelpurple: #d1c1f0; 
@@ -69,7 +65,8 @@ nav {
   height: 58px;
   padding: 0 48px;
   border-bottom: 1px solid var(--border);
-  background: var(--cream);
+  background: var(--forest-mid);
+  color: var(--warm-white);
   backdrop-filter: blur(12px);
 }
 
@@ -79,7 +76,7 @@ nav {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--forest-deep);
+  color: var(--warm-white);
   cursor: pointer;
   font-family: var(--serif);
   font-size: 18px;
@@ -110,7 +107,7 @@ nav {
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
-  color: var(--forest-mid);
+  color: var(--warm-white);
   cursor: pointer;
   font-family: var(--sans);
   font-size: 12px;
@@ -123,13 +120,13 @@ nav {
 
 .nav-tabs a:hover,
 .nav-tabs button:hover {
-  color: var(--forest-light);
+  color: var(--nav-hover);
 }
 
 .nav-tabs a.active,
 .nav-tabs button.active {
-  color: var(--forest-mid);
-  border-bottom-color: var(--forest-mid);
+  color: var(--warm-white);
+  border-bottom-color: var(--warm-white);
 }
 
 .pages {
@@ -254,7 +251,7 @@ nav {
   display: block;
   width: 22px;
   height: 2px;
-  background: var(--forest-deep);
+  background: var(--warm-white);
   border-radius: 2px;
   transition: transform 0.25s, opacity 0.2s;
   transform-origin: center;
@@ -272,7 +269,7 @@ nav {
   top: 58px;
   left: 0;
   right: 0;
-  background: var(--cream);
+  background: var(--forest-mid);
   border-bottom: 1px solid var(--border);
   z-index: 99;
   flex-direction: column;
@@ -284,7 +281,7 @@ nav {
 
 .nav-mobile-menu a {
   padding: 12px 24px;
-  color: var(--forest-mid);
+  color: var(--warm-white);
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 400;
@@ -294,10 +291,13 @@ nav {
   transition: color 0.2s, background 0.2s;
 }
 
-.nav-mobile-menu a:hover,
 .nav-mobile-menu a.active {
-  color: var(--forest-mid);
-  background: rgba(53, 79, 82, 0.06);
+  color: var(--warm-white);
+}
+
+.nav-mobile-menu a:hover {
+  color: var(--nav-hover);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 900px) {
@@ -327,7 +327,7 @@ nav {
   padding: 4px;
   border: none;
   background: none;
-  color: var(--forest-soft);
+  color: var(--warm-white);
   cursor: pointer;
   text-decoration: none;
   border-radius: 4px 4px 0 0;
@@ -345,11 +345,11 @@ nav {
 }
 
 .nav-mobile-icon:hover {
-  color: var(--forest-light);
-  background: rgba(53, 79, 82, 0.06);
+  color: var(--nav-hover);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .nav-mobile-icon.active {
-  color: var(--forest-mid);
-  border-bottom: 2px solid var(--forest-mid);
+  color: var(--warm-white);
+  border-bottom: 2px solid var(--warm-white);
 }

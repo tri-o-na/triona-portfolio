@@ -2,16 +2,10 @@
 
 .timeline {
   --pad: 26px;
-  --border-strong: var(--forest-mid);
-  --accent: var(--forest-mid);
-  --accent-light: var(--leaf);
-  --accent-warm: var(--forest-light);
-  --ink-muted: var(--forest-light);
-  --ink-soft: var(--forest-deep);
   position: relative;
   margin: 8px 0 0 6px;
   padding-left: var(--pad);
-  border-left: 1px solid var(--border-strong);
+  border-left: 1px solid var(--forest-mid);
   list-style: none;
 }
 
@@ -57,16 +51,16 @@
   width: var(--d);
   height: var(--d);
   border-radius: 50%;
-  background: var(--border-strong);
+  background: var(--forest-mid);
 }
-.tl-entry--tech .tl-dot { background: var(--accent); }
-.tl-entry--current .tl-dot { outline: 3px solid var(--accent-light); }
+.tl-entry--tech .tl-dot { background: var(--forest-mid); }
+.tl-entry--current .tl-dot { outline: 3px solid var(--leaf); }
 .tl-entry:not(.tl-entry--tech):not(.tl-entry--current) .tl-dot { background: var(--forest-light); }
 
 .tl-period {
   margin: 0;
   padding-top: 2px;
-  color: var(--accent-warm);
+  color: var(--forest-light);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -76,7 +70,7 @@
   margin-left: 8px;
   padding: 1px 8px;
   border-radius: 2px;
-  background: var(--accent-light);
+  background: var(--border);
   color: var(--forest-deep);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -94,14 +88,14 @@
 
 .tl-role {
   margin: 0 0 8px;
-  color: var(--ink-muted);
+  color: var(--forest-light);
   font-size: 13px;
 }
 
 .tl-points { margin: 0; padding: 0; list-style: none; }
 .tl-points li {
   margin: 0 0 4px;
-  color: var(--ink-soft);
+  color: var(--forest-deep);
   font-size: 13px;
   line-height: 1.65;
   position: relative;
@@ -111,7 +105,7 @@
   content: '→';
   position: absolute;
   left: 0;
-  color: var(--accent-warm);
+  color: var(--forest-light);
 }
 
 @media (max-width: 600px) {

@@ -300,7 +300,7 @@
 .hero-stat {
   padding: 20px 24px;
   text-align: center;
-  border-right: 1px solid rgba(181,203,168,0.08);
+  border-right: 1px solid color-mix(in srgb, var(--leaf) 8%, transparent);
 }
 
 .hero-stat:last-child {
@@ -321,7 +321,7 @@
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(181,203,168,0.4);
+  color: color-mix(in srgb, var(--leaf) 40%, transparent);
 }
 
 /* ── Responsive ──────────────────────────────────────────────── */
@@ -367,7 +367,7 @@
   }
 
   .hero-stat:nth-child(3) {
-    border-top: 1px solid rgba(181,203,168,0.08);
+    border-top: 1px solid color-mix(in srgb, var(--leaf) 8%, transparent);
     border-right: none;
     grid-column: 1 / -1;
   }

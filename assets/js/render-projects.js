@@ -199,6 +199,16 @@ document.addEventListener("DOMContentLoaded", () => {
     return [...activeFilters].some(f => projectFilters(p).includes(f));
   }
 
+  function selectedFilterPriority(p) {
+    const projectFilterSet = new Set(projectFilters(p));
+    return [...activeFilters].findIndex(filter => projectFilterSet.has(filter));
+  }
+
+  function selectedFilterMatchCount(p) {
+    const projectFilterSet = new Set(projectFilters(p));
+    return [...activeFilters].filter(filter => projectFilterSet.has(filter)).length;
+  }
+
   // ── Render ────────────────────────────────────────────────
   function renderAll() {
     const grid = document.getElementById("projects-grid");
@@ -206,6 +216,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const filtered = sortedProjects
       .filter(p => projectMatchesFilters(p))
       .filter(p => techMatches(p, currentQuery));
+
+    if (activeFilters.size) {
+      filtered.sort((a, b) =>
+        selectedFilterMatchCount(b) - selectedFilterMatchCount(a) ||
+        selectedFilterPriority(a) - selectedFilterPriority(b) ||
+        categoryDotCount(b) - categoryDotCount(a) ||
+        sortKey(b) - sortKey(a)
+      );
+    }
 
     if (!filtered.length) {
       const msg = currentQuery
