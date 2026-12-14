@@ -16,7 +16,6 @@ var PORTFOLIO = {
   availability: "Available for opportunities after 9 Apr 2027",
   // internship: "Internship: 31 Aug 2026 — 9 Apr 2027",
   location: "Singapore",
-  phoneNumber: "+65 9766 6962",
   languages: ["English", "Chinese"],
   photo: "assets/images/profile.jpg",
   resumeUrl: "https://drive.google.com/file/d/1X8TIW7_S29HYqqIbf_HZNZqXRUOZY9up/view",

@@ -24,11 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <span class="contact-value">${d.contact.resume.label}</span>
       <span class="contact-arrow">&rarr;</span>
     </a>
-    <div class="contact-item contact-item-static">
-      <span class="contact-label">Phone</span>
-      <span class="contact-value">${d.phoneNumber}</span>
-      <span class="contact-arrow contact-arrow--muted">&middot;</span>
-    </div>`;
+    `;
 
   // Right panel
   document.querySelector(".contact-quote").textContent = `"${d.tagline}"`;
