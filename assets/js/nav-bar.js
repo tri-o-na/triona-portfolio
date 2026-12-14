@@ -35,7 +35,10 @@ document.addEventListener("DOMContentLoaded", () => {
   `).join("");
 
   navPlaceholder.innerHTML = `
-    <a class="nav-logo" href="home.html">Triona Lee</a>
+    <a class="nav-logo" href="home.html">
+      <img class="nav-logo-favicon" src="assets/images/favicon-butterfly.png" alt="">
+      <span>Triona Lee</span>
+    </a>
     <ul class="nav-tabs">${tabsHtml}</ul>
     <div class="nav-mobile-icons">${mobileIconsHtml}</div>
   `;
